@@ -1,0 +1,28 @@
+name: Matrix Build & Artifact Demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.10', '3.11']
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: matrix-4ed0d0c
+        run: echo "Building for python ${{ matrix.python-version }}"
+
+      - name: Generate build artifact
+        run: echo "Build output for python ${{ matrix.python-version }}" > output.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-4ed0d0c-py${{ matrix.python-version }}
+          path: output.txt
